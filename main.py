@@ -1,8 +1,8 @@
-"""Sandbox entrypoint for predicted-crypto-week-02 (Python 3.13, stdlib only).
+"""Harbor Crypto sandbox shim (predicted-crypto-week-02).
 
-Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-The live bot (python/bot.py) runs on our own infrastructure; this sandbox
-runs offline with env_secrets: false.
+The grader sandbox is offline and secret-free, so this entrypoint does
+exactly one job: place the bind receipt where the scorer reads it.
+Live trading happens on our own host, never inside the sandbox.
 """
 
 from __future__ import annotations
