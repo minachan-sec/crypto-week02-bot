@@ -12,13 +12,15 @@ from pathlib import Path
 import shutil
 import sys
 
+RECEIPT_NAME = "PREDICTED.json"
+
 
 def main() -> int:
     bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     try:
-        shutil.copyfile(bot_dir / "PREDICTED.json", output_dir / "PREDICTED.json")
+        shutil.copyfile(bot_dir / RECEIPT_NAME, output_dir / RECEIPT_NAME)
     except OSError as exc:
         print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
         return 1
